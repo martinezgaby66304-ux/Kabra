@@ -1,0 +1,45 @@
+
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.animation as animation
+
+fig, ax = plt.subplots()
+ax.set_facecolor('white')
+ax.axis('off')
+
+def estrella(x, y, tamano, color):
+    ax.plot([x, x + tamano * np.cos(np.pi / 2)], [y, y + tamano * np.sin(np.pi / 2)], color=color, lw=4)
+    ax.plot([x + tamano * np.cos(np.pi / 2), x + tamano * np.cos(np.pi / 2 + np.pi * 2 / 5)], 
+            [y + tamano * np.sin(np.pi / 2), y + tamano * np.sin(np.pi / 2 + np.pi * 2 / 5)], color=color, lw=4)
+    ax.plot([x + tamano * np.cos(np.pi / 2 + np.pi * 2 / 5), x + tamano * np.cos(np.pi / 2 + np.pi * 4 / 5)], 
+            [y + tamano * np.sin(np.pi / 2 + np.pi * 2 / 5), y + tamano * np.sin(np.pi / 2 + np.pi * 4 / 5)], color=color, lw=4)
+    ax.plot([x + tamano * np.cos(np.pi / 2 + np.pi * 4 / 5), x + tamano * np.cos(np.pi / 2 + np.pi * 6 / 5)], 
+            [y + tamano * np.sin(np.pi / 2 + np.pi * 4 / 5), y + tamano * np.sin(np.pi / 2 + np.pi * 6 / 5)], color=color, lw=4)
+    ax.plot([x + tamano * np.cos(np.pi / 2 + np.pi * 6 / 5), x + tamano * np.cos(np.pi / 2 + np.pi * 8 / 5)], 
+            [y + tamano * np.sin(np.pi / 2 + np.pi * 6 / 5), y + tamano * np.sin(np.pi / 2 + np.pi * 8 / 5)], color=color, lw=4)
+    ax.plot([x + tamano * np.cos(np.pi / 2 + np.pi * 8 / 5), x], 
+            [y + tamano * np.sin(np.pi / 2 + np.pi * 8 / 5), y], color=color, lw=4)
+    ax.fill([x, x + tamano * np.cos(np.pi / 2), x + tamano * np.cos(np.pi / 2 + np.pi * 2 / 5), 
+             x + tamano * np.cos(np.pi / 2 + np.pi * 4 / 5), x + tamano * np.cos(np.pi / 2 + np.pi * 6 / 5), 
+             x + tamano * np.cos(np.pi / 2 + np.pi * 8 / 5)], 
+            [y, y + tamano * np.sin(np.pi / 2), y + tamano * np.sin(np.pi / 2 + np.pi * 2 / 5), 
+             y + tamano * np.sin(np.pi / 2 + np.pi * 4 / 5), y + tamano * np.sin(np.pi / 2 + np.pi * 6 / 5), 
+             y + tamano * np.sin(np.pi / 2 + np.pi * 8 / 5)], color=color)
+
+def update(frame):
+    ax.clear()
+    ax.set_facecolor('white')
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.set_aspect('equal')
+    ax.axis('off')
+    x = 0.5 + 0.3 * np.cos(frame / 10.0)
+    y = 0.5 + 0.1 * np.sin(frame / 10.0)
+    if np.cos(frame / 10.0) > 0:
+        color = '#FF69B4'
+    else:
+        color = '#33CCFF'
+    estrella(x, y, 0.1, color)
+
+ani = animation.FuncAnimation(fig, update, frames=range(100), interval=100)
+plt.show()
